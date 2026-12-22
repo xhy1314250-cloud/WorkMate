@@ -1,0 +1,66 @@
+WorkMate Licence
+
+Copyright (c) 2026 Haoxiang Yang. All rights reserved except as stated below.
+
+1. Scope
+
+This licence applies to the WorkMate code, documentation and assets
+in this distribution to the extent that Haoxiang Yang holds the rights
+to license them. It does not apply to your own documents or data.
+
+2. Free personal use
+
+Haoxiang Yang grants you, as an individual, a free, non-exclusive,
+non-transferable licence to download, install and run unmodified copies
+of WorkMate on devices you control solely for your own personal,
+non-commercial purposes. Examples include private study and organising
+your personal files.
+
+You may make the copies needed for these purposes, including personal
+backups. Keep the copyright and licence notices with each copy. Using
+the settings provided by the application and entering your records
+do not count as modifying the software.
+
+3. Paid business and commercial use
+
+Obtain a separate paid licence from Haoxiang Yang before using WorkMate
+for a business or any commercial purpose. This includes internal business
+use, work for an employer or client, freelance work, paid deployment and
+providing a hosted service. It applies even if you use your own computer
+or do not charge separately for WorkMate.
+
+The separate agreement defines the permitted use. Payment alone does
+not grant permission to modify or redistribute WorkMate.
+
+4. Restrictions
+
+Except as expressly permitted by this licence, by separate written
+permission from Haoxiang Yang or under section 5, you may not:
+
+- copy, modify, adapt or create derivative works of WorkMate
+- distribute, publish, share, sell, rent, sublicense or transfer copies
+  of WorkMate, in source or packaged form
+- make WorkMate available to others as a service
+
+You may share a link to the official repository. All other rights are
+reserved.
+
+5. Other rights
+
+This licence does not limit rights granted under GitHub's Terms of
+Service, including viewing and forking a public repository
+on GitHub. A fork does not by itself grant a commercial licence.
+
+Third-party components remain subject to their own licences. See
+THIRD-PARTY-NOTICES.md for information about dependencies.
+
+Nothing in this licence excludes or limits rights, remedies, guarantees
+or exceptions that applicable law does not allow to be excluded or
+limited, including under the Australian Consumer Law where it applies.
+
+6. Commercial enquiries
+
+To request a paid licence, open a public issue titled "Commercial licence
+enquiry" at https://github.com/xhy1314250-cloud/WorkMate/issues
+Please do not include private contact details, client data or documents.
+

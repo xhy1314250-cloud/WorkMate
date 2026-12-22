@@ -1,0 +1,591 @@
+<!doctype html><html lang=en-AU><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src 'self'; form-action 'none'"><title>WorkMate · LocalVault</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#18352f;font:15px/1.55 system-ui;overflow-wrap:anywhere}header{background:#113d36;color:white}header div,main{max-width:1090px;margin:auto;padding:20px}header div,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header strong{font-size:23px;margin-right:auto;letter-spacing:-1px}i{font-style:normal;color:#a9e6ac}button,input,select,textarea{font:inherit;border:1px solid #d1dcd6;border-radius:9px;background:white;color:inherit;padding:10px;max-width:100%;min-width:0}button{cursor:pointer;font-weight:600}button:hover{filter:brightness(.92)}header button,.go{border:none;background:#c2f6ab;color:#143c30}header button{background:#27534b;color:white}header button.on{background:white;color:#143c30}h1,h2,h3{letter-spacing:-.6px;line-height:1.2}h1{font-size:clamp(24px,4vw,34px)}.end{margin-left:auto}small,label,.muted{color:#56716a}label{font-size:13px;font-weight:600;display:block}input,textarea,select{display:block;width:100%;margin:5px 0 11px;color:#18352f;font-size:16px;font-weight:400}textarea{resize:vertical}.grid,.split,.stats,.week{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns: 360px minmax(0,1fr);align-items:start}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.stats b{display:block;font-size:21px}.box,article{background:white;padding:20px;border-radius:16px;border:1px solid #dde5df;margin-bottom:12px}.stats article{margin:0}.week{grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.week button{position:relative;border:0;padding:9px 0}.dot:after{position:absolute;bottom:2px;left:46%;content:'';width:5px;height:5px;background:#ec9450;border-radius:50%}.active,.primary{background:#126753;color:white}.job{width:100%;text-align:left;display:flex;align-items:center;gap:15px;margin-bottom:8px;padding:15px}.job span{min-width:0}.job small{display:block;font-weight:400}a{color:#126753}img{width:100%;max-height:300px;object-fit:contain}p{white-space:pre-wrap}.pill{background:#e4f2ec;padding:4px 8px;border-radius:6px;font-size:12px}#paper{display:none}hr{border:0;border-top:1px solid #dce6e0;margin:20px 0}footer{padding:20px;text-align:center;color:#61776f;font-size:12px}
+@media(max-width:760px){.split,.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:7px}header div,main,.box,article{padding:13px}header strong{width:100%}header button{font-size:13px;padding:8px}.job{gap:8px;padding:10px}}
+@media print{header,main,footer{display:none}body{background:white}#paper{display:block}#paper div,figure{break-inside:avoid}figure{margin:0 0 18px}img{max-height:95mm}@page{size:A4;margin:18mm}}
+ .quick{background:#e2f2e7}.quick p{margin:6px 0 12px}.picker{position:relative;overflow:hidden;padding:11px 15px;background:#126753;color:white;border-radius:9px;cursor:pointer;font-size:14px}
+.picker input{position:absolute;inset:0;margin:0;height:100%;opacity:0;cursor:pointer}.picker:focus-within{outline:2px solid orange}
+.done:before{content:'✓';color:#17805c;font-size:11px;position:absolute;right:1px;top:0}.done{position:relative}.active.done:before{color:white}.finished{background:#e2f2e7}.finished img{width:52px;height:52px;object-fit:cover;border-radius:7px}.gallery h3{break-after:avoid}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tiles figure{margin:0;break-inside:avoid}.tiles img{height:52mm;background:#f1f5f3;border-radius:8px}.tiles figcaption{white-space:pre-wrap}#progress,#reason{color:#126753;margin:10px 0}#photos section{min-width:0}#photos img{height:165px}.photoBar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.photoBar label:first-child{min-width:140px}#finish{margin:6px 0}button:disabled{opacity:.5}
+@media(max-width:500px){.tiles img{height:130px}.week button{padding:13px 0}}
+@media print{.tiles{display:block}.tiles figure{display:inline-block;vertical-align:top;width:48%;margin:0 2% 5mm 0}.tiles img{height:60mm}}
+html[lang=zh-CN] :is(h1,h2,h3){letter-spacing:0}#switch{border:1px solid #a6c7bc;background:transparent}#nav{gap:5px}html[lang=zh-CN] body{font-family:system-ui,"Microsoft YaHei","PingFang SC",sans-serif}@media(max-width:520px){header strong{width:auto}#nav{order:3;width:100%}#nav button{flex:1}}#protection{text-align:center;padding:10px 14px;font-size:13px;background:#dfefe6;color:#185640}#protection.warn{color:#74240e;background:#ffebce}@media print{#protection{display:none}}@media screen{
+body{background:#f1f5f4;color:#142f31}header{background:#103335}header div,main{max-width:1160px}header strong i{color:#b5f0c8}header button{background:transparent}header button.on{color:#0e3736;background:#d0f5dc}
+h1{letter-spacing:-1.25px}button,.picker{transition:background .15s,box-shadow .15s}button:focus-visible,select:focus,input:focus,textarea:focus{outline:3px solid #52ad9d8a}
+article,.box{border:1px solid #dde6e3;box-shadow:0 3px 8px #16363805}
+.stats article{padding:16px 20px;background:#fff}.stats article:first-child{background:#164a46;color:white}.stats article:first-child small{color:#cdf1de}.stats b{font-size:24px;font-variant-numeric:tabular-nums}.stats article:last-child b{color:#9f521c}
+.split{grid-template-columns:375px minmax(0,1fr);gap:24px}
+.quick{background:#d8efe3;border:none;position:relative}.quick b{font-size:20px;letter-spacing:-.5px}.quick .row{gap:8px}.quick .picker{flex:1;text-align:center}.quick .picker:last-child{background:white;color:#175244}.quick p{font-size:14px;color:#395855}
+.week{gap:4px}.week button{height:44px;position:relative;overflow:hidden;isolation:isolate}.week button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.48);z-index:-1}.week .hasImage{color:white;text-shadow:0 1px 4px #000}.week .active{outline:2px solid #1f8265;outline-offset:0}.week .done:before{z-index:1}.hasImage.done:before{color:#baffe1}
+.visit{padding:0;overflow:hidden}.visit .job{margin:0;border:0;gap:18px;border-radius:0;padding:17px;background:white}.visit.complete .job{box-shadow:inset 4px 0 #29a875}.who{flex:1}.who b{font-size:17px}.who .place{color:#365953;font-size:14px;margin-bottom:4px}.who .place:before{content:"";display:inline-block;width:7px;height:7px;border:2px solid #57918a;border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin:0 8px 0 1px}.clock{font-size:14px;text-align:center;border-radius:10px;padding:8px;background:#edf5f2;color:#18584e}.visit .end{text-align:right}
+.ribbon,.strip{display:flex;gap:8px;padding:0 16px 16px;overflow:auto}.ribbon button{padding:0;border:0;position:relative;overflow:hidden;flex:0 0 110px;height:85px;background:#103335}.ribbon img,.strip img{height:100%;width:100%;object-fit:cover}.ribbon span{position:absolute;bottom:4px;left:5px;background:#0d2428d4;border-radius:5px;padding:2px 6px;color:white;font-size:11px}.strip{padding:0 0 15px}.strip img{height:76px;width:90px;border-radius:10px}
+dialog{width:min(740px,94vw);border:none;border-radius:18px;color:inherit;padding:22px}dialog::backdrop{background:#051f23b8}dialog img{max-height:58vh;background:#eff4f3;border-radius:12px}dialog p{margin:6px 0 12px}dialog button{font-size:22px;line-height:1;padding:10px 17px}
+.primary{background:#11654f}.primary:hover,.picker:hover{box-shadow:0 3px 9px #002f2826}#fileVisit{margin:10px 0 0}.hero{display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media(max-width:840px){.split{grid-template-columns:1fr;gap:0}.split>section:first-child{display:flex;flex-direction:column}.quick{order:-1}.quick p{display:none}.quick b{font-size:17px}.quick label{margin-top:5px}.quick select{margin-bottom:3px}.stats article{padding:10px 12px}.stats b{font-size:19px}.week button{height:39px;padding:5px 0}.visit .job{gap:8px;padding:12px}.clock{font-size:12px;padding:5px}.who b{font-size:15px}.who .place{font-size:13px}.ribbon button{flex-basis:90px;height:73px}.ribbon{padding:0 12px 12px}.visit .end{font-size:13px}#protection{font-size:11px}.hero h1{font-size:21px}.hero button{font-size:13px;flex-shrink:0}}
+}
+@media screen{
+.split>section:first-child{display:flex;flex-direction:column}
+.quick{order:-1}.recent{outline:2px solid #3a9274}
+.visit:has(.ribbon button:only-child){display:flex;align-items:stretch}
+.visit:has(.ribbon button:only-child) .ribbon{padding:10px;flex:none;align-items:center}
+.visit:has(.ribbon button:only-child) .ribbon button{width:98px;flex-basis:98px}
+.visit:has(.ribbon button:only-child) .job{min-width:0}
+@media(max-width:550px){.visit:has(.ribbon button:only-child) .ribbon button{width:72px;flex-basis:72px}.visit:has(.ribbon button:only-child) .ribbon{padding:6px}.visit:has(.ribbon button:only-child) .job{display:grid;grid-template-columns:1fr auto;gap:5px}.visit:has(.ribbon button:only-child) .clock{display:flex;gap:6px;align-items:center;justify-self:start}.visit:has(.ribbon button:only-child) .who{grid-column:1/-1;grid-row:2}.visit:has(.ribbon button:only-child) .end{grid-column:2;grid-row:1}}
+}@media screen{
+.tradeHead,.hero{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.tradeHead{background:#e0f2ea}.tradeHead label{max-width:390px}.tradeForm{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.tradeForm h3,.tradeForm p{margin:3px 0}.tradeForm button{margin-top:auto}.billLine{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:9px;align-items:center;margin-bottom:8px}.billLine output{font-weight:700;overflow-wrap:anywhere}.billLine button{font-size:20px}.ledgerRow{flex-wrap:wrap}.ledgerRow span{overflow-wrap:anywhere}#totals{margin-top:12px}.hero h1{font-size:28px}
+@media(max-width:760px){.billLine{grid-template-columns:1fr 1fr;gap:5px 10px;border-bottom:1px solid #cfdfdc;padding:12px 0}.billLine label:first-child{grid-column:1/-1}.billLine button{justify-self:end;padding:5px 15px}.sheet .items{font-size:12px}.sheet .items td,.sheet .items th{padding:10px 3px}.docHeader{flex-wrap:wrap}#nav{flex-wrap:wrap}#nav button{white-space:nowrap;font-size:12px;padding:8px 4px}.tradeHead .row{width:100%}.tradeHead button{flex:1}.hero h1{font-size:23px}}
+}
+.docHeader,.moneyrow{display:flex;justify-content:space-between;gap:14px}.docHeader section{max-width:100%;min-width:0}.docHeader h1,.docHeader h2{margin:6px 0}.moneyrow{padding:5px 0;flex-wrap:wrap}.docSum,#totals{margin-left:auto;max-width:370px}.docSum{break-inside:avoid}.items{width:100%;border-collapse:collapse;text-align:right;margin:18px 0}.items th,.items td{padding:12px 7px;border-bottom:1px solid #d5e6df;overflow-wrap:anywhere}.items td:first-child,.items th:first-child{text-align:left}.items th{color:#145346;background:#e6f2ec}.items tr{break-inside:avoid}.moneyrow:last-child{border-top:1px solid #c7dad4}
+@media print{.items{font-size:13px}.items td:first-child{max-width:65mm}.docHeader{break-inside:avoid}}
+</style>
+<header><div><strong><i>◩</i> WorkMate</strong><nav class=row id=nav></nav><button type=button id=switch onclick="language(document.documentElement.lang==='zh-CN'?'en':'zh')">中文</button></div></header><div id=protection role=status></div><dialog id=viewer></dialog><main id=app>Opening local records…</main><footer>LOCALVAULT  /  WorkMate 0.5.0 RC · Local SQLite · Back up before moving or updating<details style="margin:12px auto;max-width:700px"><summary style="cursor:pointer">© 2026 Haoxiang Yang · Licence / 许可 · Personal non-commercial use only for free · 商用须另购授权</summary><p data-raw style="text-align:left">WorkMate Licence
+
+Copyright (c) 2026 Haoxiang Yang. All rights reserved except as stated below.
+
+1. Scope
+
+This licence applies to the WorkMate code, documentation and assets
+in this distribution to the extent that Haoxiang Yang holds the rights
+to license them. It does not apply to your own documents or data.
+
+2. Free personal use
+
+Haoxiang Yang grants you, as an individual, a free, non-exclusive,
+non-transferable licence to download, install and run unmodified copies
+of WorkMate on devices you control solely for your own personal,
+non-commercial purposes. Examples include private study and organising
+your personal files.
+
+You may make the copies needed for these purposes, including personal
+backups. Keep the copyright and licence notices with each copy. Using
+the settings provided by the application and entering your records
+do not count as modifying the software.
+
+3. Paid business and commercial use
+
+Obtain a separate paid licence from Haoxiang Yang before using WorkMate
+for a business or any commercial purpose. This includes internal business
+use, work for an employer or client, freelance work, paid deployment and
+providing a hosted service. It applies even if you use your own computer
+or do not charge separately for WorkMate.
+
+The separate agreement defines the permitted use. Payment alone does
+not grant permission to modify or redistribute WorkMate.
+
+4. Restrictions
+
+Except as expressly permitted by this licence, by separate written
+permission from Haoxiang Yang or under section 5, you may not:
+
+- copy, modify, adapt or create derivative works of WorkMate
+- distribute, publish, share, sell, rent, sublicense or transfer copies
+  of WorkMate, in source or packaged form
+- make WorkMate available to others as a service
+
+You may share a link to the official repository. All other rights are
+reserved.
+
+5. Other rights
+
+This licence does not limit rights granted under GitHub&#x27;s Terms of
+Service, including viewing and forking a public repository
+on GitHub. A fork does not by itself grant a commercial licence.
+
+Third-party components remain subject to their own licences. See
+THIRD-PARTY-NOTICES.md for information about dependencies.
+
+Nothing in this licence excludes or limits rights, remedies, guarantees
+or exceptions that applicable law does not allow to be excluded or
+limited, including under the Australian Consumer Law where it applies.
+
+6. Commercial enquiries
+
+To request a paid licence, open a public issue titled &quot;Commercial licence
+enquiry&quot; at https://github.com/xhy1314250-cloud/WorkMate/issues
+Please do not include private contact details, client data or documents.</p></details></footer><section id=paper></section>
+<script>
+const T=[["Gardening","Garden maintenance","12","Lawn and edges;Weeding and pruning;Green waste removed;Irrigation observations;Return visit"],["Gardening","Seasonal garden plan","35","Beds and plants;Seasonal tasks;Mulch required;Watering notes;Review month"],["Gardening","Tree observations","34","Tree location;Visible damage;Access issues;Referral or permit check"],["Handyman","Repair request","15","Affected item;Fault reported;Access permission;Preferred visit;Parts needed"],["Handyman","Repair completion","16","Original fault;Repair performed;Materials used;Functional check;Outstanding work"],["Handyman","Preventive maintenance","8","Asset ID;Service interval;Inspection notes;Action assigned;Next service"],["Cleaning","Routine cleaning","13","Rooms serviced;Surfaces;Floors;Bins and consumables;Missed areas"],["Cleaning","End of lease clean","7","Kitchen and appliances;Bathrooms;Windows and tracks;Carpets;Existing damage;Key return"],["Cleaning","Cleaning schedule","13","Area or equipment;Method;Product;Frequency;Person responsible;Last checked"],["Builder","Site diary","9","Weather;Crew and hours;Work completed;Deliveries;Delays;Next activities"],["Builder","Defects list","8","Room or zone;Defect ID;Description;Trade assigned;Due date;Recheck result"],["Builder","Variation notes","11","Original scope;Requested change;Cost impact;Time impact;Approval reference"],["Property management","Condition photo supplement","7","Entry or exit;Room and fixture;Condition;Change since entry;Evidence reference;Comments"],["Property management","Routine inspection","38","Access details;Rooms visited;Issues identified;Maintenance referral;Review date"],["Property management","Maintenance referral","14","Issue first reported;Urgency;Tenant availability;Trade;Approval limit;Outcome"],["Real estate","Appraisal working notes","33","Property features;Comparable sales and dates;Adjustments;Evidence gaps;Follow-up"],["Real estate","Listing brief","33","Property type;Bedrooms baths parking;Highlights;Photo plan;Vendor review"],["Mechanic","Vehicle job card","19","Registration;Odometer km;Reported concern;Approved work;Parts;Road test notes"],["Mechanic","Service record","18","Vehicle;Inspection findings;Fluids;Parts replaced;Next service km"],["Blinds","Roller blind measure","28","Room and window ID;Face or recess;Width mm top middle bottom;Drop mm left centre right;Roll and control side;Fabric and colour"],["Blinds","Installation handover","29","Opening ID;Product fitted;Operation check;Safety device notes;Issues;Handover"],["Electrician","Electrical visit notes","10","Location;Circuit or asset;Observations;Licensed worker;Actions;Certificate reference"],["Plumber","Water service visit","26","Fixture;Supply type;Fault;Work completed;Test record reference;Follow-up"],["Plumber","Drainage visit","27","Location;Symptoms;Access point;Findings;Corrective work;Referral"],["Photography","Shoot brief","22","Location;Shot list;Usage scope;Consent reference;Delivery format;Deadline"],["Photography","Delivery record","23","Gallery ID;Selected files;Edits;Rights reference;Delivery confirmation"],["Hospitality","Cleaning verification","13","Station;Item;Cleaned by;Checked at;Corrective action"],["Hospitality","Receiving record","32","Supplier;Product and lot;Time received;Measured temperature;Decision;Follow-up"],["Transport","Daily vehicle walkaround","36","Vehicle ID;Driver;Odometer;Visible faults;Reported to;Disposition"],["Transport","Equipment pre-start notes","21","Plant ID;Operator;Visible condition;Defects;Escalation"],["Beauty","Hygiene log","20","Workstation;Reusable tools;Cleaning cycle;Single use disposal;Operator"],["Administration","Shift record","30","Employee;Start and finish;Breaks;Total hours;Supervisor"],["Administration","Roster plan","5","Team member;Role;Shift;Break;Cover"],["Administration","Incident notes","17","Event time;Location;What happened;Immediate response;Follow-up owner"],["Custom","Site report","0","Scope;Observations;Work completed;Next steps"]],R=[["invoice","https://business.gov.au/-/media/business-information/templates-and-tools/regular-invoice-template.docx?hash=F38A0D2E7C9072B614E6E8A34A62672B&sc_lang=en"],["gst-invoice","https://business.gov.au/-/media/business-information/templates-and-tools/tax-invoice-template.docx?hash=A6F621ACA0687C5FA301B5BD80891B12&sc_lang=en"],["payslip","https://www.fairwork.gov.au/sites/default/files/2023-02/Pay-slip-template-sts.docx"],["wages","https://www.fairwork.gov.au/sites/default/files/2026-07/sts-time-and-wages-record-template.docx"],["roster","https://www.fairwork.gov.au/sites/default/files/2023-11/sts-roster-template.docx"],["timesheet","https://www.fairwork.gov.au/sites/default/files/2026-07/sts-timesheet-template.docx"],["rental-condition","https://cms10auth-prd.consumer.vic.gov.au/library/forms/housing-and-accommodation/renting/condition-report-word.docx"],["building-schedule","https://www.bpc.vic.gov.au/__data/assets/word_doc/0017/24209/Maintenance-Schedule-Sept2019.docx"],["swms","https://content-v2.api.worksafe.vic.gov.au/sites/default/files/2023-07/Safe-work-method-statements-2023-07.pdf"],["electrical-check","https://www.energysafe.vic.gov.au/sites/default/files/2022-12/ElectricalSafetyChecklist_May2021.pdf"],["quote","https://www.publications.qld.gov.au/dataset/1e804293-2cd1-4b2e-b0af-1aa0e50d9741/resource/700838c6-1668-4de3-b110-8813b5af06b3/download/business-quote-template.docx"],["garden-spring","https://focalpointlandscapemaintenance.com.au/wp-content/uploads/2025/01/Spring-Garden-Maintenance-Checklist.pdf"],["cleaning-schedule","https://www.whitehorse.vic.gov.au/sites/whitehorse.vic.gov.au/files/assets/documents/Food%20Safety%20Assessment%20Cleaning%20Schedule%202023.PDF"],["repair-request","https://www.platinumrealty.com.au/wp-content/uploads/2021/06/Non-urgent-maintenance-request-form.pdf"],["maintenance-request","https://becksmallproperty.com.au/wp-content/uploads/2019/03/BeckSmall_Maintenance_Form.pdf"],["tenant-repairs","https://wallerrealty.com.au/_files/pdfs/tenant-maintenance-request-form.pdf"],["garden-incident","https://www.hume.vic.gov.au/files/sharedassets/public/v/1/residents/libraries-and-community-facilities/community-gardens/incident-report-form-template.pdf"],["car-service","https://tatbiz.net.au/assets/resources/feb2014/Example_service_checklist.pdf"],["job-card","https://mtasant.com.au/uploads/products/23/SAMPLE%20MTA%20Print%20-%20S40%20MTA%20Brand%20Job%20Cards.pdf"],["hygiene","https://whitehorse.vic.gov.au/sites/whitehorse.vic.gov.au/files/assets/documents/HealthHygieneAssessmentBestPracticeRecords.PDF"],["plant-check","https://www.egwater.vic.gov.au/wp-content/uploads/2016/03/CSEM6.2PlantDailyInspectionChecklist.pdf"],["photo-consent","https://www.environment.vic.gov.au/__data/assets/pdf_file/0021/327054/Photo-consent-form.pdf"],["video-consent","https://www.manningham.vic.gov.au/sites/default/files/uploads/photo_and_video_consent_form_0.pdf"],["electrical-sample","https://www.energysafe.vic.gov.au/sites/default/files/2022-12/ElectricalSafetyCheckReport_sample_May2021.pdf"],["cold-water","https://www.vba.vic.gov.au/_resources/documents/plumbing-industry/plumbing-hub-resources/audit-inspection-checklists/SBS-FRM-006-5-Cold-Water-Plumbing.pdf"],["hot-water","https://www.bpc.vic.gov.au/_media/resource-hub/checklists/sbs-frm-007-6-hot-water-plumbing.pdf"],["sanitary","https://www.bpc.vic.gov.au/_media/resource-hub/checklists/sbs-frm-002-1-sanitary-plumbing.pdf"],["roller-blind","https://iseekblinds.com.au/wp-content/uploads/2024/07/check_measure_sheet_roller_blinds_v6_0820_for_web_1.pdf"],["blind-measure","https://ecommerce.blinq.com.au/gpl-62b2b934ae8ff/images/uploads/images/roller-blind-check-measure-template.pdf"],["hours","https://www.fairwork.gov.au/sites/default/files/migration/766/Timesheet-template.pdf"],["piecework","https://www.fairwork.gov.au/sites/default/files/2022-04/Piecework-timesheet-template.pdf"],["foodsmart","https://www.health.vic.gov.au/sites/default/files/2025-06/foodsmart-food-safety-program-template_june-2025.pdf"],["property-soi","https://www.consumer.vic.gov.au/library/publications/businesses/estate-agents/how-to-fill-in-a-statement-of-information--16-sept.pdf"],["tree-removal","https://www.whittlesea.vic.gov.au/files/assets/public/v/1/documents/services/building-planning-and-development/guidelines-for-urban-devlopment/b17-tree-removal-checklist.pdf"],["melbourne-garden","https://neattidylandscaping.com.au/blogs/resources-and-helpful-tips/your-year-round-melbourne-garden-maintenance-checklist"],["fleet-day","https://www.whitehorse.vic.gov.au/fleet-daily"],["fleet-week","https://whitehorse.vic.gov.au/fleet-weekly"],["condition-guide","https://cms10auth-prd.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/condition-reports"]]
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),cash=n=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'}).format(n/100),iso=d=>[d.getFullYear(),('0'+(d.getMonth()+1)).slice(-2),('0'+d.getDate()).slice(-2)].join('-'),today=()=>iso(new Date()),uid=()=>crypto.randomUUID(),money=v=>Math.round(Number(v)*100)
+let day=today(),db,D={version:1,company:{trade:'Gardening'},clients:[],jobs:[]},pics=[],dirty=false,editing=false
+const dictionary={"Edit quote":"编辑报价","Replace this quote?":"确认更新此报价吗？","Business industry": "经营行业", "Changing industry updates your default. Existing jobs keep their forms.": "切换后将设为默认行业，历史工单保留原模板。", "+ Quote": "＋ 新建报价", "+ Invoice": "＋ 新建发票", "Billing": "收款开票", "Quotes & invoices": "报价与发票", "Client or document number": "客户、地址或单号", "Show": "筛选", "All documents": "全部单据", "Quotes": "报价单", "Invoices": "发票", "Outstanding invoices": "未结清发票", "Converted": "已转发票", "No matching documents.": "暂无符合条件的单据。", "Paid": "已付清", "Part paid": "部分收款", "Unpaid": "待收款", "Overdue": "已逾期", "Expired": "已过期", "Convert to invoice": "转为发票", "New quote": "新建报价", "New invoice": "新建发票", "Issue date": "开具日期", "Valid until": "报价有效期至", "Payment due": "付款截止日", "Source quote": "原报价单", "Line items": "项目明细", "Tax treatment": "税务处理", "No GST · not registered": "未注册 GST · 不计税", "GST registered · add 10% to all items": "已注册 GST · 全部项目按未税价加收 10%", "+ Add item": "＋ 增加项目", "Review details before saving. Invoices are locked once issued.": "请先核对明细。发票一经开具，金额和明细将锁定。", "Save quote": "保存报价", "Issue invoice": "开具发票", "Check business name, line items and total.": "请核对企业名称、项目内容和总额。", "Check the document dates.": "请核对单据日期。", "Enter an 11-digit ABN in Settings for GST.": "请在设置中填写 11 位 ABN 后再使用 GST 模式。", "Existing payments exceed total.": "已收金额超过发票总额。", "Duplicate number": "单号重复", "Issue this invoice?": "确认开具发票吗？", "Opening balance": "原工单收款", "Service or product": "服务或产品", "Quantity": "数量", "Unit price (AUD)": "单价（澳元）", "Subtotal": "未税小计", "GST (10%)": "商品及服务税（10%）", "Total (AUD)": "合计（澳元）", "Tax invoice": "税务发票", "Unit price": "单价", "Total": "合计", "Payment history": "收款明细", "View job": "查看工单", "Record payment": "登记收款", "Amount (AUD)": "收款金额（澳元）", "Payment date": "收款日期", "Payment method": "收款方式", "Bank transfer": "银行转账", "Cash": "现金", "Card": "刷卡", "Other": "其他", "Check the payment amount.": "请核对收款金额。", "Manage payments in Billing. Issued amounts are locked.": "请在收款开票中登记收款。已开单金额已锁定。", "Switch industry in Templates to see other forms.": "请在模板页切换行业以查看其他表单。","Saved addresses": "选择常用地址", "Enter a different address": "输入本次新地址", "Save photos to diary": "保存照片到日历", "Enter a job address.": "请填写本次上门地址。", "Add photos, then pick a client and address.": "添加照片后，再选择客户和上门地址。", "New job · choose client next": "新建工单 · 下一步选择客户", "• Visit · ✓ Done · Photo days": "橙点表示预约，✓ 表示完工，缩略图表示有照片","Every save creates a local restore point. Keep a separate copy for device failure.": "每次保存会创建本机恢复点。请在其他设备或云盘保留副本，以防电脑损坏。", "JSON includes photos and unencrypted client details. Store securely.": "JSON 包含照片和未加密的客户资料，请妥善保管。", "Encrypted folder backup": "加密文件夹备份", "Choose a local sync folder or external drive. Unlock again on each restart. Keep your password safe. Cloud sync is managed separately.": "请输入已同步的本地文件夹或外接硬盘路径。每次重启服务后需要重新解锁。请妥善保管密码，云端同步状态需在云盘客户端确认。", "Local restore points": "本机恢复点", "Encrypted restore points": "加密恢复点", "Parent folder · e.g. D:\\Backups": "上级目录，例如 D:\\Backups", "Password · at least 10 characters": "密码（至少 10 位）", "Repeat password for new vault": "新建时再输入一次密码", "Create & back up": "创建并备份", "Unlock existing": "解锁已有备份库", "Back up now": "立即备份", "Lock": "锁定", "Verify": "校验", "Restore this version": "恢复此版本","Client description":"客户描述","Diary": "日历", "Clients": "客户", "Templates": "模板", "Settings": "设置", "Business profile": "企业资料", "Default profession": "默认职业", "Business name": "企业名称", "ABN": "澳洲商业号码（ABN）", "Phone / email": "电话或邮箱", "Business address": "企业地址", "Payment instructions / terms": "付款方式与条款", "Save profile": "保存企业资料", "Backup & restore": "备份与恢复", "Keep this file in one location. Clearing browser data may erase your records. Backups include photos and customer details in plain text.": "请将软件放在固定位置。清除浏览器数据可能删除记录。备份包含未加密的照片和客户信息，请妥善保管。", "Export backup": "导出备份", "Restore a WorkMate JSON file": "从 WorkMate JSON 文件恢复", "+ New job": "＋ 新建工单", "Jobs": "工单数", "Job value": "工单总额", "Paid on jobs": "已收款", "Balance": "未收款", "Mo": "一", "Tu": "二", "We": "三", "Th": "四", "Fr": "五", "Sa": "六", "Su": "日", "Today": "今天", "• Orange = visit · ✓ = completed": "橙点表示预约，✓ 表示已完工", "Photo report": "现场照片报告", "Add photos, then pick a client and address.": "添加照片后，再选择客户和上门地址。", "Attach to": "关联工单", "New job · choose client next": "新建工单 · 下一步选择客户", "Camera": "拍照", "Choose photos": "选择照片", "Completed reports": "完工报告", "Schedule": "工作安排", "After recorded costs": "扣除已记成本后", "No other visits.": "没有其他预约。", "Find a job across all dates": "查找所有日期的工单", "Client, address, service or notes": "客户、地址、服务或备注", "Settled": "已结清", "No jobs here yet.": "暂无工单。", "+ New client": "＋ 新建客户", "Search clients": "搜索客户", "No matching clients.": "未找到匹配的客户。", "Client record": "客户档案", "Save client": "保存客户", "New job for client": "为此客户新建工单", "Job history": "历史工单", "Client name": "客户姓名", "Default address": "默认地址", "Field templates": "行业模板", "Choose a form to start a job. Use the official document separately where required.": "选择模板即可创建工单。如有规定，请另行使用官方表格。", "Use form": "使用模板", "Source ↗": "来源 ↗", "External resources · online": "外部参考资料（需联网）", "Job record": "工单详情", "New job": "新建工单", "Back": "返回", "Client": "客户", "+ Create client": "＋ 创建客户", "Job address": "工作地址", "Visit date": "上门日期", "Start time": "开始时间", "Stage": "阶段", "Scheduled": "已预约", "Quoted": "已报价", "In progress": "进行中", "Completed": "已完工", "Completion date": "完工日期", "Site photos": "现场照片", "Next batch": "下一批照片", "Auto": "自动", "Before": "施工前", "During": "施工中", "After": "施工后", "Auto uses filename or job stage. Change any photo below. Keep your originals separately.": "自动模式根据文件名或工单阶段分组。可在下方逐张调整，请另行保留原图。", "Photo layout preview": "照片排版预览", "Existing job template": "沿用工单模板", "Selected template": "已选模板", "Auto · default profession, then filename if recognised": "自动匹配 · 默认按职业，识别到文件名关键词时切换", "Work template": "工作模板", "Report notes / scope": "报告备注及工作范围", "Reference (online) ↗": "在线参考资料 ↗", "Job total (AUD)": "工单总额（澳元）", "Paid to date (AUD)": "累计已收（澳元）", "Internal costs (AUD)": "内部成本（澳元）", "Last payment date": "最近收款日期", "Line item / service details": "收费项目及服务详情", "Save job": "保存工单", "Finish & add to diary": "完工并记入日历", "Print / Save as PDF": "打印或另存为 PDF", "Service report": "服务报告", "Quote": "报价单", "Invoice": "发票", "Receipt": "收款凭据", "Repeat job": "复制工单", "Manual template selected": "已手动选择模板", "Matched by filename": "按文件名匹配", "Saved": "已保存", "Caption": "照片说明", "Remove": "移除", "Service": "服务项目", "Cumulative payments": "累计已收", "Outstanding": "待收金额", "Terms": "付款条款", "Notes": "备注", "Ref": "编号", "Printed": "打印日期", "Visit": "上门日期", "Draft · Review before issue. No GST breakdown.": "草稿 · 出具前请核对，未列明 GST 明细。", "Supporting notes only. Use prescribed forms and certificates separately.": "仅作补充记录。请另行使用规定的表格和证书。", "Document language": "单据语言", "Same as interface": "跟随界面", "Your entries stay in the original language.": "手动填写的内容保留原文。", "Could not save. Check storage space and back up your records.": "保存失败，请检查存储空间并备份记录。", "Discard unsaved changes?": "放弃未保存的修改吗？", "Invalid backup": "备份文件无效", "Enter a payment date and check the amount paid.": "请填写收款日期，并检查已收金额。", "Enter a client name.": "请填写客户姓名。", "Completion cannot be in the future.": "完工日期不能晚于今天。", "The completion date is earlier than the visit. Keep these dates?": "完工日期早于上门日期，仍要保留吗？", "Save changes first.": "请先保存修改。", "Record a payment first.": "请先登记收款。", "Local storage unavailable. Open this file in a regular Chrome or Edge window.": "本地存储不可用，请在 Chrome 或 Edge 普通窗口打开。", "Opening local records…": "正在打开本地记录…", "LOCALVAULT  /  WorkMate 0.5.0 RC · Local SQLite · Back up before moving or updating": "LOCALVAULT  /  WorkMate 0.5.0 RC · 数据保存在本机 SQLite，移动或更新前请先备份", "Gardening": "园艺养护", "Garden maintenance": "花园维护", "Lawn and edges": "草坪与修边", "Weeding and pruning": "除草与修剪", "Green waste removed": "绿废清运", "Irrigation observations": "灌溉情况", "Return visit": "下次上门", "Seasonal garden plan": "季节性花园养护计划", "Beds and plants": "花坛与植物", "Seasonal tasks": "当季任务", "Mulch required": "覆盖物需求", "Watering notes": "浇水说明", "Review month": "复查月份", "Tree observations": "树木观察记录", "Tree location": "树木位置", "Visible damage": "可见损伤", "Access issues": "进场障碍", "Referral or permit check": "转介或许可核查", "Handyman": "综合维修", "Repair request": "报修单", "Affected item": "报修物品", "Fault reported": "故障描述", "Access permission": "入场许可", "Preferred visit": "上门时间偏好", "Parts needed": "所需零件", "Repair completion": "维修完工报告", "Original fault": "原始故障", "Repair performed": "维修内容", "Materials used": "使用材料", "Functional check": "功能检查", "Outstanding work": "待完成工作", "Preventive maintenance": "预防性维护", "Asset ID": "资产编号", "Service interval": "保养周期", "Inspection notes": "检查记录", "Action assigned": "已分派任务", "Next service": "下次保养", "Cleaning": "清洁服务", "Routine cleaning": "日常清洁", "Rooms serviced": "已清洁房间", "Surfaces": "物体表面", "Floors": "地面", "Bins and consumables": "垃圾桶与耗材", "Missed areas": "遗漏区域", "End of lease clean": "退租清洁", "Kitchen and appliances": "厨房与电器", "Bathrooms": "卫浴间", "Windows and tracks": "窗户与滑轨", "Carpets": "地毯", "Existing damage": "原有损坏", "Key return": "钥匙归还", "Cleaning schedule": "清洁计划", "Area or equipment": "区域或设备", "Method": "清洁方法", "Product": "清洁用品", "Frequency": "频率", "Person responsible": "负责人", "Last checked": "上次检查", "Builder": "建筑施工", "Site diary": "施工日志", "Weather": "天气", "Crew and hours": "人员与工时", "Work completed": "已完成工作", "Deliveries": "到货记录", "Delays": "延误情况", "Next activities": "下一步安排", "Defects list": "缺陷清单", "Room or zone": "房间或区域", "Defect ID": "缺陷编号", "Description": "问题描述", "Trade assigned": "负责工种", "Due date": "截止日期", "Recheck result": "复检结果", "Variation notes": "工程变更记录", "Original scope": "原工作范围", "Requested change": "变更要求", "Cost impact": "费用影响", "Time impact": "工期影响", "Approval reference": "批准凭据", "Property management": "物业管理", "Condition photo supplement": "房况照片补充记录", "Entry or exit": "入住或退租", "Room and fixture": "房间与固定设施", "Condition": "当前状况", "Change since entry": "与入住时相比的变化", "Evidence reference": "证据编号", "Comments": "补充说明", "Routine inspection": "例行检查", "Access details": "入场信息", "Rooms visited": "已检查房间", "Issues identified": "发现的问题", "Maintenance referral": "维修派工单", "Review date": "复查日期", "Issue first reported": "首次报修时间", "Urgency": "紧急程度", "Tenant availability": "租客方便的时间", "Trade": "工种", "Approval limit": "审批限额", "Outcome": "处理结果", "Real estate": "房地产销售", "Appraisal working notes": "房产估价工作记录", "Property features": "房产特征", "Comparable sales and dates": "可比成交案例与日期", "Adjustments": "调整项", "Evidence gaps": "欠缺的证据", "Follow-up": "后续跟进", "Listing brief": "房源发布简报", "Property type": "房产类型", "Bedrooms baths parking": "卧室、卫浴与车位", "Highlights": "卖点", "Photo plan": "拍摄计划", "Vendor review": "卖方审核", "Mechanic": "汽车维修", "Vehicle job card": "车辆维修工单", "Registration": "车牌号", "Odometer km": "里程（公里）", "Reported concern": "客户反馈", "Approved work": "已批准工作", "Parts": "零件", "Road test notes": "路试记录", "Service record": "车辆保养记录", "Vehicle": "车辆", "Inspection findings": "检查结果", "Fluids": "油液", "Parts replaced": "已更换零件", "Next service km": "下次保养里程（公里）", "Blinds": "窗帘百叶", "Roller blind measure": "卷帘测量单", "Room and window ID": "房间与窗户编号", "Face or recess": "外装或内嵌", "Width mm top middle bottom": "上中下宽度（毫米）", "Drop mm left centre right": "左中右高度（毫米）", "Roll and control side": "卷向与控制侧", "Fabric and colour": "面料与颜色", "Installation handover": "安装交接单", "Opening ID": "洞口编号", "Product fitted": "已安装产品", "Operation check": "操作检查", "Safety device notes": "安全装置说明", "Issues": "问题", "Handover": "交接情况", "Electrician": "电工", "Electrical visit notes": "电气上门记录", "Location": "位置", "Circuit or asset": "电路或设备", "Observations": "现场观察", "Licensed worker": "持牌作业人员", "Actions": "处理措施", "Certificate reference": "证书编号", "Plumber": "水管工", "Water service visit": "供水维修记录", "Fixture": "用水设施", "Supply type": "供水类型", "Fault": "故障", "Test record reference": "测试记录编号", "Drainage visit": "排水维修记录", "Symptoms": "故障表现", "Access point": "检修口", "Findings": "检查发现", "Corrective work": "修复工作", "Referral": "转介", "Photography": "摄影", "Shoot brief": "拍摄简报", "Shot list": "拍摄清单", "Usage scope": "使用范围", "Consent reference": "授权凭据", "Delivery format": "交付格式", "Deadline": "截止时间", "Delivery record": "作品交付记录", "Gallery ID": "相册编号", "Selected files": "选定文件", "Edits": "后期修改", "Rights reference": "使用权凭据", "Delivery confirmation": "交付确认", "Hospitality": "餐饮服务", "Cleaning verification": "清洁核验", "Station": "工位", "Item": "物品", "Cleaned by": "清洁人员", "Checked at": "核验时间", "Corrective action": "纠正措施", "Receiving record": "收货记录", "Supplier": "供应商", "Product and lot": "产品与批次", "Time received": "收货时间", "Measured temperature": "实测温度", "Decision": "处理决定", "Transport": "运输", "Daily vehicle walkaround": "每日车辆巡检", "Vehicle ID": "车辆编号", "Driver": "驾驶员", "Odometer": "里程表读数", "Visible faults": "可见故障", "Reported to": "上报对象", "Disposition": "处置情况", "Equipment pre-start notes": "设备开机前检查", "Plant ID": "设备编号", "Operator": "操作员", "Visible condition": "外观状况", "Defects": "缺陷", "Escalation": "上报情况", "Beauty": "美容服务", "Hygiene log": "卫生记录", "Workstation": "工作台", "Reusable tools": "可重复使用的工具", "Cleaning cycle": "清洁周期", "Single use disposal": "一次性用品处置", "Administration": "行政管理", "Shift record": "班次记录", "Employee": "员工", "Start and finish": "上下班时间", "Breaks": "休息时段", "Total hours": "总工时", "Supervisor": "主管", "Roster plan": "排班计划", "Team member": "团队成员", "Role": "岗位", "Shift": "班次", "Break": "休息时间", "Cover": "替班安排", "Incident notes": "事件记录", "Event time": "发生时间", "What happened": "事件经过", "Immediate response": "即时处理", "Follow-up owner": "跟进负责人", "Custom": "自定义", "Site report": "现场报告", "Scope": "工作范围", "Next steps": "后续步骤"}
+function pref(key,fallback){try{return localStorage.getItem('wm.'+key)||fallback}catch{return fallback}}
+function remember(key,v){try{localStorage.setItem('wm.'+key,v)}catch{}}
+let lang=pref('ui',navigator.language.startsWith('zh')?'zh':'en')
+const tr=(s,l=lang)=>l==='zh'&&Object.hasOwn(dictionary,s)?dictionary[s]:s
+function getPrintLang(){const v=pref('print','auto');return v==='auto'?lang:v}
+function printChoice(){
+ return select('docLang','Document language',[['auto','Same as interface'],['zh','简体中文'],['en','English']],pref('print','auto'))+'<small>Your entries stay in the original language.</small><hr>'
+}
+document.addEventListener('change',e=>{if(e.target.id==='docLang')remember('print',e.target.value)})
+function localText(x,el){
+ if(lang!=='zh')return x
+ const s=x.trim(),key=el.parentElement?.id
+ if(el.hasAttribute('data-client-description'))return tr('Client description')
+ let out=tr(s)
+ if(el.matches('#savedSite option')&&el.value!=='other')return x
+ if(el.matches('#cid option')&&el.value)return x
+ if(el.matches('#target option')&&el.value){
+  const pos=s.lastIndexOf(' / ')+3
+  return s.slice(0,pos)+tr(s.slice(pos))
+ }
+ if(el.matches('#list button'))return x.replace(/(\d+) jobs$/,'$1 张工单')
+ if(el.matches('figcaption'))return x.replace(/^(Before|During|After)/,a=>tr(a))
+ if(el.matches('.finished small'))return x.replace(/(\d+) photos · Visit /,'$1 张照片 · 上门日期 ')
+ if(el.matches('#progress')){
+  return x.replace(/^Processing /,'正在处理 ').replace(/^(\d+) added · ([^•]+)/,(_,n,t)=>'已添加 '+n+' 张 · '+tr(t.trim())+' ').replace('• Unsupported:','• 不支持的文件：')
+ }
+ if(el.matches('[data-date]'))return new Date(day+'T12:00').toLocaleDateString('zh-CN',el.dataset.date==='month'?{year:'numeric',month:'long'}:{weekday:'long',day:'numeric',month:'long'})
+ if(out===s){
+  if(s.endsWith(' left'))out='待收 '+s.slice(0,-5)
+  else if(s.includes(' · '))out=s.split(' · ').map(x=>tr(x)).join(' · ')
+  else if(key==='kind'&&s.includes(' / '))out=s.split(' / ').map(x=>tr(x)).join(' / ')
+ }
+ return x.replace(s,()=>out)
+}
+const originals=new WeakMap()
+function localize(node){
+ if(node.nodeType===3){
+  const el=node.parentElement
+  if(!el||el.closest('textarea,script,style,[data-raw],#paper'))return
+  if(!originals.has(node))originals.set(node,node.data)
+  const x=localText(originals.get(node),el)
+  if(x!==node.data)node.data=x
+ }else if(node.nodeType===1){
+  if(node.placeholder)node.placeholder=tr('Client, address, service or notes')
+  if(node.matches('input[aria-label]'))node.setAttribute('aria-label',tr(node.id.endsWith('camera')?'Camera':'Choose photos'))
+  for(const n of [...node.childNodes])localize(n)
+ }
+}
+const watch=new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)localize(n)})
+for(const id of ['app','nav'])watch.observe($(id),{childList:true,subtree:true})
+function language(v){
+ lang=v;remember('ui',v)
+ if($('app').children.length)summary();document.documentElement.lang=v==='zh'?'zh-CN':'en-AU'
+ $('switch').textContent=v==='zh'?'English':'中文'
+ for(const node of [$('nav'),$('app'),document.querySelector('footer')])localize(node)
+}
+language(lang)
+function notice(s){alert(tr(s))}
+function ask(s){return confirm(tr(s))}
+
+
+let storageState,busy=false
+function both(en,cn){return lang==='zh'?cn:en}
+async function api(route,body={}){
+ const res=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ const obj=await res.json()
+ if(!res.ok)throw Error(obj.error)
+ return obj
+}
+function timeName(s){return s?s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8)+' '+s.slice(9,11)+':'+s.slice(11,13)+':'+s.slice(13,15):both('None','暂无')}
+function summary(){
+ const x=storageState
+ if(!x)return
+ $('protection').textContent=[both('Local restore point','本机恢复点')+' '+timeName(x.local[0]),x.unlocked?both('Encrypted copy','加密副本')+' '+timeName(x.remote[0]):x.folder?both('External backup locked · unlock in Settings','外部备份已锁定，请到设置解锁'):both('External backup not set','未设置外部备份'),x.warning].filter(Boolean).join('   ·   ')
+ $('protection').className=x.warning||(!x.unlocked&&x.folder)?'warn':''
+}
+async function action(run){
+ if(busy)return
+ busy=true
+ $('app').inert=$('nav').inert=true
+ $('protection').textContent=both('Working…','处理中…')
+ try{await run()}catch(e){alert(both('Operation failed. ','操作失败。')+e.message)}
+ finally{busy=false;$('app').inert=$('nav').inert=false;summary()}
+}
+function accept(x){
+ storageState=x;D=x.data;dirty=false;summary()
+}
+function boot(){
+ if(location.protocol!=='http:'){$('app').textContent='Please run Start-WorkMate.cmd / 请先运行 Start-WorkMate.cmd';return}
+ action(async()=>{accept(await api('load'));D.company.name?home():settings()})
+}
+function commit(change,next,replace=false){
+ return action(async()=>{
+  const copy=structuredClone(D)
+  change(copy)
+  const x=await api('save',{data:copy,rev:storageState.rev,replace})
+  accept(x);next()
+  if(x.warning)alert(x.warning)
+ })
+}
+function backup(){action(async()=>{
+ let data=await api('export'),a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
+ a.download='WorkMate-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+})}
+function historyControl(key,list){
+ if(!list.length)return ''
+ return select(key,key==='local'?'Local restore points':'Encrypted restore points',list.map(n=>[n,timeName(n)+' · '+n.slice(16,22)]),list[0])+
+ btn('Verify', "recover('"+key+"',false)")+' '+btn('Restore this version',"recover('"+key+"',true)")+'<hr>'
+}
+function storagePanel(){
+ const x=storageState
+ return '<article><h2>Backup &amp; restore</h2><p>Every save creates a local restore point. Keep a separate copy for device failure.</p><small data-raw>'+esc(x.root)+'</small><hr>'+
+ btn('Export backup','backup()')+'<p>JSON includes photos and unencrypted client details. Store securely.</p><label>Restore a WorkMate JSON file<input type=file accept=".json" onchange="restore(this)"></label><hr>'+
+ historyControl('local',x.local)+'<h3>Encrypted folder backup</h3><p>Choose a local sync folder or external drive. Unlock again on each restart. Keep your password safe. Cloud sync is managed separately.</p>'+
+ (x.unlocked?'<p data-raw>'+esc(x.folder)+'</p>'+btn('Lock','manageVault("lock")'.replaceAll('"',"'")):
+ field('destination','Parent folder · e.g. D:\\Backups',x.folder)+field('secret','Password · at least 10 characters','','password','autocomplete="off"')+field('repeatSecret','Repeat password for new vault','','password','autocomplete="off"')+btn('Create & back up' ,"manageVault('new')",'primary')+' '+btn('Unlock existing',"manageVault('unlock')"))+
+ '<hr>'+btn('Back up now',"manageVault('backup')")+'<hr>'+historyControl('remote',x.remote)+'</article>'
+}
+function manageVault(mode){
+ if(dirty)return notice('Save changes first.')
+ let opts={}
+ if(mode==='new'||mode==='unlock'){
+  opts={password:$('secret').value,folder:value('destination'),create:mode==='new'}
+  if(mode==='new'&&(!opts.password||opts.password!==$('repeatSecret').value))return alert(both('Passwords do not match','两次输入的密码不一致'))
+ }
+ action(async()=>{const x=await api(mode==='new'?'unlock':mode,opts);accept(x);settings();if(x.warning)alert(x.warning)})
+}
+function recover(key,install){
+ if(dirty)return notice('Save changes first.')
+ const opts={external:key==='remote',name:value(key),rev:storageState.rev}
+ action(async()=>{
+  const r=await api('verify',opts)
+  const details=timeName(opts.name)+'\n'+r.clients+both(' clients, ',' 位客户，')+r.jobs+both(' jobs, ',' 张工单，')+r.photos+both(' photos',' 张照片')
+  if(!install)return alert(both('Verified','校验通过')+'\n'+details)
+  if(!confirm(details+'\n'+both('Replace current records? A local restore point will be saved first.','确定覆盖当前记录？将先保留本机恢复点。')))return
+  accept(await api('restore',opts));D.company.name?home():settings()
+ })
+}
+window.addEventListener('DOMContentLoaded',boot)
+
+
+const btn=(s,c,k='')=>`<button type=button class="${k}" onclick="${c}">${esc(s)}</button>`, field=(id,title,val='',type='text',extra='')=>`<label>${title}<input id="${id}" type="${type}" value="${esc(val)}" ${extra}></label>`,area=(id,title,val='')=>`<label>${esc(title)}<textarea rows=2 id="${id}">${esc(val)}</textarea></label>`,select=(id,title,list,v)=>`<label>${title}<select id="${id}">${list.map(([key,label])=>`<option value="${esc(key)}" ${key==v?'selected':''}>${esc(label)}</option>`).join('')}</select></label>`,value=id=>$(id).value.trim(),client=id=>D.clients.find(x=>x.id===id)||{},job=id=>D.jobs.find(x=>x.id===id),navs=['Diary','Clients','Templates','Settings','Billing']
+function go(fn){if(!dirty||ask('Discard unsaved changes?')){dirty=false;fn()}}
+window.onbeforeunload=e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}}
+function page(n,s){$('nav').innerHTML=navs.map((v,i)=>btn(v,'go(['+[ 'home','clients','templates','settings','billing'].join(',')+']['+i+'])',n==i?'on':'')).join('');$('app').innerHTML=s;$('app').oninput=e=>{if(e.target.closest('form'))dirty=true};scrollTo(0,0)}
+function settings(){let c=D.company;page(3,`<h1>Business profile</h1><form class=box id=info><div class=grid>${select('trade','Default profession',[...new Set(T.map(t=>t[0]))].map(x=>[x,x]),c.trade)+field('name','Business name',c.name,'text','required')+field('abn','ABN',c.abn)+field('contact','Phone / email',c.contact)+field('addr','Business address',c.addr)+field('terms','Payment instructions / terms',c.terms)}</div><button class=primary>Save profile</button></form>${storagePanel()}`);$('info').onsubmit=e=>{e.preventDefault();if(!value('name'))return;commit(d=>d.company=Object.fromEntries(['trade','name','abn','contact','addr','terms'].map(k=>[k,value(k)])),home)}}
+async function restore(el){if(dirty)return notice("Save changes first.");try{let d=JSON.parse(await el.files[0].text()),valid=x=>/^[0-9a-f-]{36}$/.test(x.id)&&typeof x.id=='string';if(d.version!==1||!d.company.name||!d.clients.every(c=>valid(c)&&typeof c.name=='string'&&(c.description==null||typeof c.description==='string'))||!d.jobs.every(j=>valid(j)&&d.clients.some(c=>c.id===j.cid)&&Number.isInteger(j.t)&&T[j.t]&&[j.amount,j.paid,j.cost].every(n=>Number.isSafeInteger(n)&&n>=0)&&/^\d{4}-\d\d-\d\d$/.test(j.date)&&(!j.finished||/^\d{4}-\d\d-\d\d$/.test(j.finished))&&Array.isArray(j.answers)&&j.pics.every(p=>/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(p.src))))throw Error();if(confirm(lang==='zh'?'用备份中的 '+d.jobs.length+' 张工单和 '+d.clients.length+' 位客户覆盖现有数据吗？':'Replace current data with '+d.jobs.length+' jobs and '+d.clients.length+' clients?'))commit(x=>{x.company=d.company;x.clients=d.clients;x.jobs=d.jobs},home,true)}catch{notice('Invalid backup')}} 
+function thumb(p){return esc(p.src.replace('photo/','thumb/'))}
+function photoCards(arr,done){
+ return [...arr].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(j=>{
+ const place=j.site||client(j.cid).site||''
+ return `<article data-visit="${j.id}" class="visit ${done?'complete':''}">
+ <button class="job ${done?'finished':''}" onclick="edit('${j.id}')">
+ <span class=clock data-raw>${esc(j.time)}<small>${esc(j.date.slice(5))}</small></span>
+ <span class=who><b data-raw>${esc(client(j.cid).name)}</b><small class=place data-raw>${esc(place)||'—'}</small><small>${esc(T[j.t][1])} · ${esc(j.status)}</small></span>
+ <span class=end>${cash(j.amount)}<small>${j.quote&&!j.invoice?'Quote':j.amount===j.paid?'Settled':cash(j.amount-j.paid)+' left'}</small></span></button>
+ ${j.pics.length?'<div class=ribbon>'+j.pics.slice(0,5).map((p,i)=>`<button type=button onclick="viewPhoto('${j.id}',${i})"><img loading=lazy src="${thumb(p)}" alt="${esc(p.caption||p.tag)}"><span>${i===4&&j.pics.length>5?'+'+(j.pics.length-4):esc(p.tag)}</span></button>`).join('')+'</div>':''}</article>`
+ }).join('')||'<p class=muted>No jobs here yet.</p>'
+}
+function cards(a){return photoCards(a,false)}
+function finishedCards(a){return photoCards(a,true)}
+function viewPhoto(id,i){
+ const j=job(id),n=j.pics.length
+ i=(i+n)%n
+ const p=j.pics[i],box=$('viewer')
+ box.innerHTML=`<div class=row><strong data-raw>${esc(client(j.cid).name)}</strong>${btn('×',"$('viewer').close()",'end')}</div><p data-raw>${esc(j.site||client(j.cid).site)}</p>
+ <img src="${esc(p.src)}" alt="${esc(p.caption)}"><p data-raw>${esc(p.caption)}</p><div class=row>${btn('‹',"viewPhoto('"+id+"',"+(i-1)+")")}<b>${esc(tr(p.tag))}</b><span data-raw>${i+1} / ${n}</span>${btn('›',"viewPhoto('"+id+"',"+(i+1)+")",'end')}</div>`
+ if(!box.open)box.showModal()
+ box.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))viewPhoto(id,i+(e.key==='ArrowLeft'?-1:1))}
+ box.onclose=()=>box.replaceChildren()
+}
+function monthDay(i,k,cls,index){
+ const j=index.get(k)
+ return `<button onclick="day='${k}';home()" class="${cls} ${j?'hasImage':''}" aria-pressed="${k===day}" title="${esc(j?[client(j.cid).name,j.site].filter(Boolean).join(' · '):k)}">${j?'<img loading=lazy alt="" src="'+thumb(j.pics.at(-1))+'">':''}<span>${i}</span></button>`
+}
+function chooseSite(){
+ const cid=value('cid'),customer=client(cid)
+ const list=[...new Set([customer.site,...D.jobs.filter(j=>j.cid===cid).sort((a,b)=>b.date.localeCompare(a.date)).map(j=>j.site)].filter(Boolean))]
+ if(cid&&list.length&&!value('site'))$('site').value=list[0]
+ $('addresses').innerHTML=cid&&list.length?select('savedSite','Saved addresses',[...list.map((x,i)=>[String(i),x]),['other','Enter a different address']],list.includes(value('site'))?String(list.indexOf(value('site'))):'other'):''
+ if($('savedSite')){
+  $('savedSite').onchange=()=>{$('site').value=list[value('savedSite')]||'';$('site').focus()}
+  $('site').oninput=()=>{if($('savedSite'))$('savedSite').value=list.includes(value('site'))?String(list.indexOf(value('site'))):'other'}
+ }
+}
+function reviewBatch(){
+ const r=$('review')
+ if(!r)return
+ r.innerHTML=pics.length?'<div class=strip>'+pics.slice(-8).map(p=>'<img src="'+thumb(p)+'" alt="">').join('')+'</div>':''
+}
+
+
+function shift(m){let d=new Date(day+'T12:00');d.setDate(1);d.setMonth(d.getMonth()+m);day=iso(d);home()}
+const stages=['Before','During','After']
+const doneOn=j=>j.status==='Completed'?(j.finished||j.date):''
+function photoStart(jobs){
+ const eligible=jobs.filter(j=>!doneOn(j))
+ return `<article class=quick><b>Photo report</b><p>Add photos, then pick a client and address.</p>${select('target','Attach to', [['','New job · choose client next'],...eligible.map(j=>[j.id,j.time+' · '+client(j.cid).name+' / '+T[j.t][1]])],'')}
+ <div class=row>${pickers('quick')}</div></article>`
+}
+function pickers(prefix){
+ return ['Camera','Choose photos'].map((title,i)=>`<label class=picker>${title}<input aria-label="${title}" type=file id="${prefix+(i?'files':'camera')}" accept="image/*" ${i?'multiple':'capture="environment"'} ${prefix?'onchange="startBatch(this)"':''}></label>`).join('')
+}
+function startBatch(el){
+ const batch=[...el.files]
+ if(!batch.length)return
+ edit(value('target')||null,null,null,false,batch)
+}
+function suggest(names){
+ const rules=[
+ [7,/end of lease|bond clean|退租清洁/],[12,/condition report|房况/],[19,/blind measure|roller blind|百叶测量/],[20,/blind install|窗帘安装/],
+ [4,/repair|handyman|维修/],[0,/garden|lawn|mowing|hedge|weeding|园艺|草坪|割草/],
+ [6,/clean|清洁|保洁/],[10,/defect|缺陷/],[9,/construction|施工日志/],[17,/mechanic|vehicle repair|汽修/],
+ [21,/electrical|电工/],[22,/plumb|水管/],[13,/routine inspection|例检/],[24,/photo shoot|摄影/]]
+ const matches=new Set()
+ for(const name of names){
+  const s=name.toLowerCase().replace(/[_-]+/g,' ')
+  const hit=rules.find(([i,rx])=>rx.test(s))
+  if(hit)matches.add(hit[0])
+ }
+ return matches.size===1?[...matches][0]:null
+}
+function photoStage(name,status,defaultStage){
+ if(defaultStage!=='Auto')return defaultStage
+ const s=name.toLowerCase().replace(/[_-]+/g,' ')
+ if(/\bbefore\b|施工前|开始前|清洁前/.test(s))return 'Before'
+ if(/\bduring\b|施工中|进行中/.test(s))return 'During'
+ if(/\bafter\b|完工|施工后|清洁后/.test(s))return 'After'
+ return status==='Completed'?'After':status==='In progress'?'During':'Before'
+}
+function layoutPhotos(list,l="en"){
+ return stages.map(tag=>{
+  const group=list.filter(p=>(stages.includes(p.tag)?p.tag:'Before')===tag)
+  return group.length?'<section class=gallery><h3>'+tr(tag,l)+' · '+group.length+'</h3><section class=tiles>'+group.map((p,i)=>'<figure><img src="'+esc(p.src)+'"><figcaption>'+esc(tr(tag,l)+' '+(i+1)+' · '+(p.caption||''))+'</figcaption></figure>').join('')+'</section></section>':''
+ }).join('')
+}
+function previewPhotos(){
+ $('preview').innerHTML='<h2>'+esc(T[+value('kind')][1])+'</h2>'+layoutPhotos(pics)
+}
+
+
+function home(){
+const index=new Map()
+for(const j of D.jobs)if(j.pics.length){index.set(j.date,j);if(doneOn(j))index.set(doneOn(j),j)}
+let d=new Date(day+'T12:00'),y=d.getFullYear(),m=d.getMonth(),a=D.jobs.filter(j=>j.date===day),sum=k=>a.filter(j=>!j.quote||j.invoice).reduce((s,j)=>s+j[k],0),completed=D.jobs.filter(j=>doneOn(j)===day),marks=new Set(D.jobs.map(doneOn)),dates=new Set(D.jobs.map(j=>j.date)),cal='<small>Mo</small><small>Tu</small><small>We</small><small>Th</small><small>Fr</small><small>Sa</small><small>Su</small>'+'<span></span>'.repeat((new Date(y,m,1).getDay()+6)%7)
+for(let i=1;i<=new Date(y,m+1,0).getDate();i++){let k=iso(new Date(y,m,i));cal+=monthDay(i,k,(k===day?'active ':'')+(dates.has(k)?'dot ':'')+(marks.has(k)?'done':''),index)}
+page(0,`<div class=hero><h1 data-date="day">${d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})}</h1>${btn('+ New job','edit()','primary end')}</div><div class=stats>${[['Jobs',a.length],['Job value',cash(sum('amount'))],['Paid on jobs',cash(sum('paid'))],['Balance',cash(sum('amount')-sum('paid'))]].map(([l,v])=>'<article><small>'+l+'</small><b>'+v+'</b></article>').join('')}</div><div class=split><section><article><div class=row>${btn('‹','shift(-1)')}<b data-date="month">${d.toLocaleDateString('en-AU',{month:'long',year:'numeric'})}</b>${btn('›','shift(1)','end')}</div><hr><div class=week>${cal}</div><hr>${btn('Today','day=today();home()')} <small> • Visit · ✓ Done · Photo days</small></article>${photoStart(a)}</section><section>${completed.length?'<h3>Completed reports · '+completed.length+'</h3>'+finishedCards(completed):''}<div class=row><h3>Schedule</h3><small class=end>After recorded costs · ${cash(sum('amount')-sum('cost'))}</small></div>${a.some(j=>doneOn(j)!==day)?cards(a.filter(j=>doneOn(j)!==day)):'<p class=muted>No other visits.</p>'}<h3>Find a job across all dates</h3><input placeholder="Client, address, service or notes" oninput="search(this.value)"><div id=results></div></section></div>`)}
+function search(q){$('results').innerHTML=q?cards(D.jobs.filter(j=>[client(j.cid).name,j.site,j.notes,T[j.t][1],tr(T[j.t][1],'zh'),j.date].join(' ').toLowerCase().includes(q.toLowerCase()))):''}
+function clients(){page(1,'<div class=row><h1>Clients</h1>'+btn('+ New client','profile()','primary end')+'</div>'+field('filter','Search clients')+'<div id=list></div>');$('filter').oninput=()=>{$('list').innerHTML=D.clients.filter(c=>[c.name,c.contact,c.site,c.description].join(' ').toLowerCase().includes(value('filter').toLowerCase())).map(c=>btn(c.name+' · '+c.site+' · '+D.jobs.filter(j=>j.cid===c.id).length+' jobs',"profile('"+c.id+"')",'job')).join('')||'<p>No matching clients.</p>'};$('filter').oninput()}
+function profile(id){let c=client(id);page(1,'<h1>Client record</h1><form class=box id=cf>'+customer(c)+'<button class=primary>Save client</button></form>'+(id?btn('New job for client',"go(()=>edit(null,'"+id+"'))")+'<h2>Job history</h2>'+cards(D.jobs.filter(j=>j.cid===id)):''))
+$('cf').onsubmit=e=>{e.preventDefault();if(!value('cn'))return;let obj={id:id||uid(),name:value('cn'),site:value('ca'),contact:value('cc'),description:value('clientDescription')};commit(d=>id?Object.assign(d.clients.find(x=>x.id===id),obj):d.clients.push(obj),clients)}}
+function customer(c){return field('cn','Client name',c.name,'text','required')+field('cc','Phone / email',c.contact)+field('ca','Default address',c.site)+'<label data-client-description>Description<textarea rows="4" id="clientDescription">'+esc(c.description)+'</textarea></label>'}
+const professions=[...new Set(T.map(t=>t[0]))]
+function industry(){return professions.includes(D.company.trade)?D.company.trade:'Custom'}
+function available(trade){return T.map((r,i)=>[i,r[1]]).filter(([i])=>T[i][0]===trade)}
+function useTrade(){
+ const trade=value('activeTrade')
+ if(trade!==industry())commit(d=>d.company.trade=trade,templates)
+}
+function templates(){
+ page(2,`<div class=hero><h1>Field templates</h1></div>
+ <article class="tradeHead"><div>${select('activeTrade','Business industry',professions.map(s=>[s,s]),industry())}<small>Changing industry updates your default. Existing jobs keep their forms.</small></div>${newBills()}</article>
+ <div class=grid>${available(industry()).map(([i,name])=>`<article class=tradeForm><small>${T[i][0]}</small><h3>${name}</h3><p>${T[i][3].split(';').join(' · ')}</p>${btn('Use form','edit(null,null,'+i+')','primary')} ${link(T[i][2])}</article>`).join('')}</div>`)
+ $('activeTrade').onchange=useTrade
+}
+function newBills(){return '<div class=row>'+btn('+ Quote',"billForm('quote')",'primary')+btn('+ Invoice',"billForm('invoice')")+'</div>'}
+function billStatus(j){return j.invoice?j.paid>=j.amount?'Paid':j.invoice.end<today()?'Overdue':j.paid?'Part paid':'Unpaid':j.quote?.end<today()?'Expired':'Quoted'}
+function billing(){
+ const jobs=D.jobs.filter(j=>j.quote||j.invoice)
+ page(4,`<div class=hero><h1>Quotes &amp; invoices</h1>${newBills()}</div>
+ <article class=grid>${field('billFind','Client or document number')}${select('billType','Show',[['all','All documents'],['quote','Quotes'],['invoice','Invoices'],['open','Outstanding invoices']],'all')}</article>
+ <div id=ledger></div>`)
+ function render(){
+  const filter=value('billType'),q=value('billFind').toLowerCase()
+  const rows=jobs.flatMap(j=>['invoice','quote'].filter(k=>j[k]&&(filter==='all'||filter===k||(filter==='open'&&k==='invoice'&&j.amount>j.paid))).map(k=>({j,k,b:j[k]}))).filter(({b})=>[b.number,b.name,b.site].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.b.date.localeCompare(a.b.date))
+  $('ledger').innerHTML=rows.map(({j,k,b})=>`<button class="job ledgerRow" onclick="showBill('${j.id}','${k}')"><span><b data-raw>${esc(b.number)}</b><small data-raw>${esc(b.date)}</small></span><span data-raw>${esc(b.name)}</span><span class=end>${cash(b.total)}<small>${k==='quote'&&j.invoice?'Converted':billStatus(j)}</small></span></button>`).join('')||'<article>No matching documents.</article>'
+ }
+ $('billFind').oninput=$('billType').onchange=render;render()
+}
+function billActions(j){
+ return '<div class=row>'+['quote','invoice'].map(k=>{
+ const label=k==='quote'?'Quote':'Invoice'
+ if(j[k])return btn(label,"if(!dirty)showBill('"+j.id+"','"+k+"');else notice('Save changes first.')")
+ if(k==='quote'&&(j.invoice||j.paid))return ''
+ return btn(j.quote?'Convert to invoice':'+ '+label,"if(!dirty)billForm('"+k+"','"+j.id+"');else notice('Save changes first.')",'primary')
+ }).join('')+'</div>'
+}
+function endDate(days){const d=new Date();d.setDate(d.getDate()+days);return iso(d)}
+function calcItem(q,u,tax){
+ const net=Math.round(q*u/100),gst=tax?Math.round(net/10):0
+ return {q,u,net,gst,total:net+gst}
+}
+function billForm(k,id){
+ const j=job(id),quote=k==='quote',from=j?.quote
+ if(j?.[k]&&(!quote||j.invoice))return showBill(id,k)
+ if(quote&&(j?.invoice||j?.paid))return
+ let trade=j?T[j.t][0]:industry()
+ let rows=from?.rows||[{desc:j?.desc||'',q:100,u:j?.amount||0}]
+ page(4,`<div class=hero><h1>${quote?'New quote':'New invoice'}</h1>${btn('Back','go(billing)')}</div>
+ <form id=docForm>
+ <article><div class=grid><section>${select('cid','Client',[['','+ Create client'],...D.clients.map(c=>[c.id,c.name+' · '+c.site])],j?.cid)}<div id=newclient></div><div id=addresses></div>${field('site','Job address',j?.site||'')}</section>
+ <section>${select('kind','Work template',available(trade),j?.t)}${field('docDate','Issue date',quote&&from?from.date:today(),'date','required')}${field('endDate',quote?'Valid until':'Payment due',quote&&from?from.end:endDate(quote?30:14),'date','required')}${j?'':field('visit','Visit date',day,'date','required')}</section></div>
+ ${from?'<small>Source quote</small> <b data-raw>'+esc(from.number)+'</b>':''}</article>
+ <article><h3>Line items</h3>${select('taxMode','Tax treatment',[['none','No GST · not registered'],['tax','GST registered · add 10% to all items']],from?.tax?'tax':'none')}
+ <div id=lines></div>${btn('+ Add item','addLine()')}<div id=totals></div></article>
+ <article>${area('docTerms','Terms',from?.terms??D.company.terms)}<p>Review details before saving. Invoices are locked once issued.</p>
+ <button class=primary id=issue>${quote?'Save quote':'Issue invoice'}</button></article></form>`)
+ const pick=()=>{$('newclient').innerHTML=value('cid')?'':customer({});chooseSite()}
+ pick()
+ if(j){$('cid').disabled=$('kind').disabled=true;$('site').readOnly=true;if($('savedSite'))$('savedSite').disabled=true}
+ $('cid').onchange=()=>{$('site').value=client(value('cid')).site||'';pick()}
+ for(const row of rows)addLine(row)
+ $('docForm').addEventListener('input',sumDoc)
+ $('docForm').onsubmit=e=>{
+  e.preventDefault()
+  const b=sumDoc()
+  if(!Number.isSafeInteger(b.total)||b.total<=0||b.rows.some(r=>!r.desc||r.q<=0||r.u<0)||!D.company.name?.trim())return notice('Check business name, line items and total.')
+  if(value('endDate')<value('docDate'))return notice('Check the document dates.')
+  if(b.tax&&!/^\d{11}$/.test((D.company.abn||'').replace(/\s/g,'')))return notice('Enter an 11-digit ABN in Settings for GST.')
+  if(b.total<(j?.paid||0))return notice('Existing payments exceed total.')
+  const cid=value('cid')||uid(),c=value('cid')?client(cid):{id:cid,name:value('cn'),site:value('ca'),contact:value('cc'),description:value('clientDescription')}
+  if(!c.name)return notice('Enter a client name.')
+  const site=value('site')||c.site||'',jid=id||uid()
+  const number=quote&&from?from.number:(quote?'Q-':'INV-')+value('docDate').replaceAll('-','')+'-'+jid.slice(0,8).toUpperCase()
+  if(D.jobs.some(x=>x.id!==jid&&x[k]?.number===number))return notice('Duplicate number')
+  Object.assign(b,{name:c.name,contact:c.contact||'',site,company:{...D.company},number,date:value('docDate'),end:value('endDate'),terms:value('docTerms'),source:quote?'':from?.number||''})
+  if(quote&&from&&!confirm(tr('Replace this quote?')))return
+  if(!quote&&!confirm(tr('Issue this invoice?')+' '+cash(b.total)))return
+  const add=!value('cid'),t=+value('kind'),visit=j?.date||value('visit')
+  commit(d=>{
+   if(add)d.clients.push(c)
+   let x=d.jobs.find(x=>x.id===jid)
+   if(!x){x={id:jid,cid,t,site,date:visit,time:'09:00',status:quote?'Quoted':'Scheduled',answers:[],notes:'',pics:[],cost:0,paid:0,paydate:'',desc:''};d.jobs.push(x)}
+   x[k]=b
+   x.amount=b.total
+   if(!quote)x.payments=x.paid?[{day:x.paydate,amount:x.paid,method:'Opening balance'}]:[]
+   if(quote&&x.status==='Scheduled')x.status='Quoted'
+   if(!quote&&x.status==='Quoted')x.status='Scheduled'
+  },()=>showBill(jid,k))
+ }
+}
+let lineCount=0
+function addLine(row){
+ const x=++lineCount,box=document.createElement('div')
+ box.className='billLine'
+ box.innerHTML=field('item'+x,'Service or product',row?.desc||'','text','required')+field('qty'+x,'Quantity',(row?.q??100)/100,'number','required min=0.01 max=10000 step=0.01')+field('price'+x,'Unit price (AUD)',(row?.u??0)/100,'number','required min=0 max=9999999 step=0.01')+'<output></output>'+btn('×',"if($('lines').children.length>1){this.parentNode.remove();dirty=true;sumDoc()}")
+ $('lines').append(box);if(!row)dirty=true;sumDoc()
+}
+function sumDoc(){
+ let b={tax:value('taxMode')==='tax',net:0,gst:0,total:0,rows:[]}
+ for(const row of $('lines').children){
+  const [text,q,u]=row.querySelectorAll('input')
+  const r=calcItem(money(q.value),money(u.value),b.tax)
+  b.rows.push({...r,desc:text.value.trim()})
+  for(const key of ['net','gst','total'])b[key]+=r[key]
+  row.querySelector('output').textContent=cash(r.total)
+ }
+ $('totals').innerHTML=amounts(b)
+ return b
+}
+function amounts(b,l='en'){
+ return (b.tax?[['Subtotal',b.net],['GST (10%)',b.gst],['Total (AUD)',b.total]]:[['Total (AUD)',b.total]]).map(([k,v])=>'<div class=moneyrow><span>'+tr(k,l)+'</span><b>'+cash(v)+'</b></div>').join('')
+}
+
+function docView(j,k,l='en',receipt=false){
+ const b=j[k],co=b.company,invoice=k==='invoice',p=x=>tr(x,l)
+ const row=(label,v)=>'<div class=moneyrow><span>'+p(label)+'</span><b data-raw>'+esc(v)+'</b></div>'
+ const payments=(j.payments||[]).map(x=>row(x.method,x.day+' · '+cash(x.amount))).join('')
+ return `<div class=docHeader><section><h2 data-raw>${esc(co.name)}</h2><p data-raw>${esc([co.abn&&'ABN '+co.abn,co.addr,co.contact].filter(Boolean).join('\n'))}</p></section><section><h1>${p(receipt?'Receipt':invoice?(b.tax?'Tax invoice':'Invoice'):'Quote')}</h1><strong data-raw>${esc((receipt?'REC-':'')+b.number)}</strong></section></div><hr>
+ <div class=docHeader><section><small>${p('Client')}</small><h3 data-raw>${esc(b.name)}</h3><p data-raw>${esc([b.site,b.contact].filter(Boolean).join('\n'))}</p></section>
+ <section>${row('Issue date',receipt?today():b.date)}${receipt?row('Invoice',b.number):row(invoice?'Payment due':'Valid until',b.end)}${b.source?row('Source quote',b.source):''}</section></div>
+ <table class=items><thead><tr>${['Service or product','Quantity','Unit price',...(b.tax?['GST']:[]),'Total'].map(x=>'<th>'+p(x)+'</th>').join('')}</tr></thead>
+ <tbody>${b.rows.map(x=>'<tr><td data-raw>'+esc(x.desc)+'</td><td>'+x.q/100+'</td><td>'+cash(x.u)+'</td>'+(b.tax?'<td>'+cash(x.gst)+'</td>':'')+'<td>'+cash(x.total)+'</td></tr>').join('')}</tbody></table>
+ <section class=docSum>${amounts(b,l)}${invoice?row('Cumulative payments',cash(j.paid))+row('Outstanding',cash(j.amount-j.paid)):''}</section>
+ ${invoice&&payments?'<hr><h3>'+p('Payment history')+'</h3>'+payments:''}
+ ${b.terms?'<small>'+p('Terms')+'</small><p data-raw>'+esc(b.terms)+'</p>':''}`
+}
+function showBill(id,k){
+ const j=job(id),inv=k==='invoice'
+ page(4,`<div class=hero><h2>${inv?'Invoice':'Quote'}</h2>${btn('View job',"edit('"+id+"')")}</div>
+ <article>${printChoice()}<div class=row>${btn('Print / Save as PDF',"printBill('"+id+"','"+k+"')",'primary')}${inv&&j.paid?btn('Receipt',"printBill('"+id+"','invoice',true)"):''}${!inv?(j.invoice?btn('Invoice',"showBill('"+id+"','invoice')"):btn('Edit quote',"billForm('quote','"+id+"')")+btn('Convert to invoice',"billForm('invoice','"+id+"')")):j.quote?btn('Quote',"showBill('"+id+"','quote')"):''}</div></article>
+ <article class=sheet>${docView(j,k)}</article>
+ ${inv&&j.amount>j.paid?'<form id=payment class=box><h3>Record payment</h3><div class=grid>'+field('pamt','Amount (AUD)',(j.amount-j.paid)/100,'number','min=0.01 step=0.01 required')+field('pdate','Payment date',today(),'date','required max='+today())+select('method','Payment method',['Bank transfer','Cash','Card','Other'].map(x=>[x,x]),'Bank transfer')+'</div><button class=primary>Record payment</button></form>':''}`)
+ if($('payment'))$('payment').onsubmit=e=>{
+  e.preventDefault()
+  const amount=money(value('pamt')),day=value('pdate'),method=value('method')
+  if(!Number.isSafeInteger(amount)||amount<=0||amount>j.amount-j.paid)return notice('Check the payment amount.')
+  if(!confirm(tr('Record payment')+' · '+cash(amount)+'?'))return
+  commit(d=>{const x=d.jobs.find(a=>a.id===id);x.payments.push({amount,day,method});x.paid+=amount;x.paydate=[x.paydate,day].sort().pop()},()=>showBill(id,k))
+ }
+}
+function printBill(id,k,rec=false){
+ const l=getPrintLang()
+ $('paper').lang=l==='zh'?'zh-CN':'en-AU'
+ $('paper').innerHTML=docView(job(id),k,l,rec)
+ window.print()
+}
+
+function link(ref,label='Source ↗'){return +ref?'<a href="'+esc(R[ref-1][1])+'" target=_blank rel="noopener noreferrer">'+esc(label)+'</a>':''}
+function edit(id,cid,t,repeat=false,initial=[]){
+let j=job(id)||{},c=client(cid||j.cid),k=t??j.t??Math.max(0,T.findIndex(r=>r[0]===industry()));pics=repeat?[]:structuredClone(j.pics||[]);if(repeat)id=null
+page(0,`<div class=row><h1>${id?'Job record':'New job'}</h1>${btn('Back','go(home)','end')}</div><form id=jf><article><div id=review></div><div class=grid><section>${select('cid','Client',[['','+ Create client'],...D.clients.map(x=>[x.id,x.name+' · '+x.site])],c.id)}<div id=newclient></div><div id=addresses></div>${field('site','Job address',j.site||c.site)}</section><section>${field('date','Visit date',repeat?today():j.date||day,'date','required')+field('time','Start time',j.time||'09:00','time','required')+select('status','Stage',['Scheduled','Quoted','In progress','Completed'].map(x=>[x,x]),repeat?'Scheduled':j.status)}<div id=finishDate>${field('finished','Completion date',repeat?today():doneOn(j)||today(),'date')}</div></section></div><button class=primary id=fileVisit type=submit hidden>Save photos to diary</button></article>
+<article><h3>Site photos</h3><div class=photoBar>${select('batchStage','Next batch',['Auto',...stages].map(x=>[x,x]),'Auto')}${pickers('')}</div><small>Auto uses filename or job stage. Change any photo below. Keep your originals separately.</small><div id=progress role=status></div><div class=grid id=photos></div><details><summary>Photo layout preview</summary><div id=preview></div></details></article>
+<article><div id=reason>${j.id?'Existing job template':t!=null?'Selected template':'Auto · default profession, then filename if recognised'}</div>${select('kind','Work template',available(T[k][0]),k)}<div id=answers class=grid></div>${area('notes','Report notes / scope',repeat?'':j.notes)}<div id=ref></div></article>
+
+<article><div class=grid>${['amount','paid','cost'].map((x,i)=>field(x,['Job total (AUD)','Paid to date (AUD)','Internal costs (AUD)'][i],(repeat&&i?0:j[x]||0)/100,'number','min=0 max=99999999 step=0.01 required')).join('')+field('paydate','Last payment date',repeat?'':j.paydate,'date')}</div>${field('desc','Line item / service details',j.desc)}<button class=primary id=save>Save job</button> <button class=primary id=finish>Finish &amp; add to diary</button></article></form>
+${id?'<article><h3>Print / Save as PDF</h3>'+printChoice()+'<div class=row>'+['Service report'].map((x,n)=>btn(x,"printJob('"+id+"',"+n+")")).join('')+'</div><hr>'+billActions(j)+'<hr>'+btn('Repeat job',"go(()=>edit('"+id+"',null,null,true))")+'</article>':''}`)
+if(id&&(j.quote||j.invoice)){
+ for(const name of ['amount','paid','paydate','cid'])$(name).disabled=true
+ $('amount').parentNode.parentNode.insertAdjacentHTML('beforebegin','<p>Manage payments in Billing. Issued amounts are locked.</p>')
+}
+function pick(){$('newclient').innerHTML=value('cid')?'':customer({})}
+pick();chooseSite()
+let draftClient={}
+$('cid').onchange=()=>{
+ if($('cn'))draftClient={name:value('cn'),contact:value('cc'),site:value('ca'),description:value('clientDescription')}
+ pick()
+ if($('cn'))$('newclient').innerHTML=customer(draftClient)
+ $('site').value=client(value('cid')).site||''
+ chooseSite()
+}
+let cache={},current=k;if(!repeat)cache[k]=j.answers||[]
+function questions(){let r=T[current];$('answers').innerHTML=r[3].split(';').map((s,i)=>area('a'+i,s,cache[current]?.[i])).join('');$('ref').innerHTML=link(r[2],'Reference (online) ↗')}
+let read=()=>T[current][3].split(';').map((_,i)=>value('a'+i));questions();$('kind').onchange=()=>{cache[current]=read();current=+value('kind');questions()};showPics()
+let locked=!!(j.id||t!=null), hinted=false
+$('kind').addEventListener('change',()=>{locked=true;$('reason').textContent='Manual template selected';previewPhotos()})
+$('status').onchange=()=>{$('finishDate').hidden=value('status')!=='Completed'}
+$('status').onchange()
+async function addBatch(files){
+ const save=$('save'), inputs=[$('fileVisit'),$('camera'),$('files'),save,$('finish')]
+ inputs.forEach(x=>x.disabled=true)
+ dirty=true
+ const stage=value('batchStage'),status=value('status'),added=[],failed=[]
+ try{
+  for(let f of files){
+   if(save!==$('save'))return
+   $('progress').textContent='Processing '+(added.length+failed.length+1)+' / '+files.length
+   try{added.push({src:await resize(f),tag:photoStage(f.name,status,stage),caption:'',name:f.name})}
+   catch{failed.push(f.name)}
+  }
+  if(save!==$('save'))return
+  if(added.length){
+   if(!locked&&!hinted&&!read().some(Boolean)){
+    const hit=suggest(added.map(p=>p.name))
+    if(hit!=null&&T[hit][0]===T[current][0]){
+     $('kind').value=hit;$('kind').onchange();hinted=true
+     $('reason').textContent='Matched by filename · '+T[hit][1]
+    }
+   }
+   for(const p of added){delete p.name;pics.push(p)}
+   showPics()
+  }
+  $('progress').textContent=added.length+' added · '+T[current][1]+(failed.length?' • Unsupported: '+failed.join(', '):'')
+ }finally{
+  inputs.forEach(x=>x.disabled=false)
+  for(const x of inputs.slice(0,2))x.value=''
+ }
+}
+for(const el of [$('camera'),$('files')])el.onchange=()=>addBatch([...el.files])
+if(initial.length)addBatch(initial)
+
+$('jf').onsubmit=e=>{e.preventDefault();if($('save').disabled)return;let amount=money(value('amount')),paid=money(value('paid'));if(paid>amount||paid&&!value('paydate'))return notice('Enter a payment date and check the amount paid.');let cid=value('cid'),newC;if(!cid){if(!value('cn'))return notice('Enter a client name.');cid=uid();newC={id:cid,name:value('cn'),contact:value('cc'),description:value('clientDescription'),site:value('ca')}}let obj={id:id||uid(),cid,t:current,answers:read(),amount,paid,cost:money(value('cost')),pics:structuredClone(pics)};for(let f of ['date','time','site','notes','desc','paydate','status'])obj[f]=value(f);if(e.submitter===$('fileVisit')&&!value('site')&&!newC?.site&&!client(cid).site){$('site').focus();return notice('Enter a job address.')}
+if(e.submitter===$('finish'))obj.status='Completed'
+if(obj.status==='Completed'){
+ obj.finished=value('finished')||today()
+ if(obj.finished>today())return notice('Completion cannot be in the future.')
+ if(obj.finished<obj.date&&!ask('The completion date is earlier than the visit. Keep these dates?'))return
+}
+obj.site=obj.site||newC?.site||client(cid).site||'';commit(d=>{if(newC)d.clients.push(newC);if(id){for(const key of ['quote','invoice','payments'])if(j[key])obj[key]=j[key];if(j.invoice||j.quote){obj.amount=j.amount;obj.paid=j.paid;obj.paydate=j.paydate;obj.cid=j.cid}}if(id)d.jobs[d.jobs.findIndex(x=>x.id===id)]=obj;else d.jobs.push(obj)},()=>{day=doneOn(obj)||obj.date;if(e.submitter===$('finish')||e.submitter===$('fileVisit')){
+ home()
+ const card=document.querySelector('[data-visit="'+obj.id+'"]')
+ if(card){card.classList.add('recent');card.scrollIntoView({block:'center',behavior:'smooth'})}
+ return}edit(obj.id);$('save').textContent='Saved';$('save').scrollIntoView({block:'center'})})}
+}
+async function resize(f){let b=await createImageBitmap(f),s=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*s));c.height=Math.max(1,Math.round(b.height*s));c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();return c.toDataURL('image/jpeg',.82)}
+function showPics(){reviewBatch();$('fileVisit').hidden=!pics.length;previewPhotos();$('photos').innerHTML=pics.map((p,i)=>'<section><img alt="Job photo" src="'+esc(p.src)+'">'+select('tag'+i,'Stage',['Before','During','After'].map(x=>[x,x]),p.tag)+field('cap'+i,'Caption',p.caption)+btn('Remove','pics.splice('+i+',1);dirty=true;showPics()')+'</section>').join('');pics.forEach((p,i)=>{$('tag'+i).onchange=e=>{p.tag=e.target.value;previewPhotos()};$('cap'+i).oninput=e=>{p.caption=e.target.value;previewPhotos()}})}
+async function printJob(id,n){const l=getPrintLang(),p=x=>tr(x,l);$('paper').lang=l==='zh'?'zh-CN':'en-AU';if(dirty)return notice('Save changes first.');let j=job(id),c=client(j.cid),b=D.company,t=T[j.t],title=[t[1],'Quote','Invoice','Receipt'][n];if(n===3&&!j.paid)return notice('Record a payment first.')
+const pair=(k,v)=>v?'<div><small>'+esc(p(k))+'</small><p>'+esc(v)+'</p></div>':''
+$('paper').innerHTML=`<h2>${esc(b.name)}</h2><p>${esc([b.abn&&'ABN '+b.abn,b.contact,b.addr].filter(Boolean).join(' · '))}</p><hr><h1>${esc(p(title))}</h1><small>${p('Ref')} ${['SR','Q','INV','REC'][n]}-${id.slice(0,8).toUpperCase()} · ${p('Printed')} ${today()} · ${p("Visit")} ${esc(j.date)} ${esc(j.time)}</small><h3>${esc(c.name)}</h3><p>${esc(j.site)}</p><hr>`+(n?pair('Service',j.desc||p(t[1]))+pair('Job total (AUD)',cash(j.amount))+(n>1?pair('Cumulative payments',cash(j.paid))+pair('Last payment date',j.paydate)+pair('Outstanding',cash(j.amount-j.paid)):'')+(n!==3?pair('Terms',b.terms):'')+'<small>'+p('Draft · Review before issue. No GST breakdown.')+'</small>':t[3].split(';').map((x,i)=>pair(x,j.answers[i])).join('')+pair('Notes',j.notes)+pair('Completed',doneOn(j))+layoutPhotos(j.pics,l)+'<small>'+p('Supporting notes only. Use prescribed forms and certificates separately.')+'</small>')
+await Promise.all([...$('paper').querySelectorAll('img')].map(i=>i.decode()));window.print()}
+</script></html>

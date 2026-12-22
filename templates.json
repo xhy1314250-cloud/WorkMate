@@ -1,0 +1,212 @@
+[
+  [
+    "Gardening",
+    "Garden maintenance",
+    "12",
+    "Lawn and edges;Weeding and pruning;Green waste removed;Irrigation observations;Return visit"
+  ],
+  [
+    "Gardening",
+    "Seasonal garden plan",
+    "35",
+    "Beds and plants;Seasonal tasks;Mulch required;Watering notes;Review month"
+  ],
+  [
+    "Gardening",
+    "Tree observations",
+    "34",
+    "Tree location;Visible damage;Access issues;Referral or permit check"
+  ],
+  [
+    "Handyman",
+    "Repair request",
+    "15",
+    "Affected item;Fault reported;Access permission;Preferred visit;Parts needed"
+  ],
+  [
+    "Handyman",
+    "Repair completion",
+    "16",
+    "Original fault;Repair performed;Materials used;Functional check;Outstanding work"
+  ],
+  [
+    "Handyman",
+    "Preventive maintenance",
+    "8",
+    "Asset ID;Service interval;Inspection notes;Action assigned;Next service"
+  ],
+  [
+    "Cleaning",
+    "Routine cleaning",
+    "13",
+    "Rooms serviced;Surfaces;Floors;Bins and consumables;Missed areas"
+  ],
+  [
+    "Cleaning",
+    "End of lease clean",
+    "7",
+    "Kitchen and appliances;Bathrooms;Windows and tracks;Carpets;Existing damage;Key return"
+  ],
+  [
+    "Cleaning",
+    "Cleaning schedule",
+    "13",
+    "Area or equipment;Method;Product;Frequency;Person responsible;Last checked"
+  ],
+  [
+    "Builder",
+    "Site diary",
+    "9",
+    "Weather;Crew and hours;Work completed;Deliveries;Delays;Next activities"
+  ],
+  [
+    "Builder",
+    "Defects list",
+    "8",
+    "Room or zone;Defect ID;Description;Trade assigned;Due date;Recheck result"
+  ],
+  [
+    "Builder",
+    "Variation notes",
+    "11",
+    "Original scope;Requested change;Cost impact;Time impact;Approval reference"
+  ],
+  [
+    "Property management",
+    "Condition photo supplement",
+    "7",
+    "Entry or exit;Room and fixture;Condition;Change since entry;Evidence reference;Comments"
+  ],
+  [
+    "Property management",
+    "Routine inspection",
+    "38",
+    "Access details;Rooms visited;Issues identified;Maintenance referral;Review date"
+  ],
+  [
+    "Property management",
+    "Maintenance referral",
+    "14",
+    "Issue first reported;Urgency;Tenant availability;Trade;Approval limit;Outcome"
+  ],
+  [
+    "Real estate",
+    "Appraisal working notes",
+    "33",
+    "Property features;Comparable sales and dates;Adjustments;Evidence gaps;Follow-up"
+  ],
+  [
+    "Real estate",
+    "Listing brief",
+    "33",
+    "Property type;Bedrooms baths parking;Highlights;Photo plan;Vendor review"
+  ],
+  [
+    "Mechanic",
+    "Vehicle job card",
+    "19",
+    "Registration;Odometer km;Reported concern;Approved work;Parts;Road test notes"
+  ],
+  [
+    "Mechanic",
+    "Service record",
+    "18",
+    "Vehicle;Inspection findings;Fluids;Parts replaced;Next service km"
+  ],
+  [
+    "Blinds",
+    "Roller blind measure",
+    "28",
+    "Room and window ID;Face or recess;Width mm top middle bottom;Drop mm left centre right;Roll and control side;Fabric and colour"
+  ],
+  [
+    "Blinds",
+    "Installation handover",
+    "29",
+    "Opening ID;Product fitted;Operation check;Safety device notes;Issues;Handover"
+  ],
+  [
+    "Electrician",
+    "Electrical visit notes",
+    "10",
+    "Location;Circuit or asset;Observations;Licensed worker;Actions;Certificate reference"
+  ],
+  [
+    "Plumber",
+    "Water service visit",
+    "26",
+    "Fixture;Supply type;Fault;Work completed;Test record reference;Follow-up"
+  ],
+  [
+    "Plumber",
+    "Drainage visit",
+    "27",
+    "Location;Symptoms;Access point;Findings;Corrective work;Referral"
+  ],
+  [
+    "Photography",
+    "Shoot brief",
+    "22",
+    "Location;Shot list;Usage scope;Consent reference;Delivery format;Deadline"
+  ],
+  [
+    "Photography",
+    "Delivery record",
+    "23",
+    "Gallery ID;Selected files;Edits;Rights reference;Delivery confirmation"
+  ],
+  [
+    "Hospitality",
+    "Cleaning verification",
+    "13",
+    "Station;Item;Cleaned by;Checked at;Corrective action"
+  ],
+  [
+    "Hospitality",
+    "Receiving record",
+    "32",
+    "Supplier;Product and lot;Time received;Measured temperature;Decision;Follow-up"
+  ],
+  [
+    "Transport",
+    "Daily vehicle walkaround",
+    "36",
+    "Vehicle ID;Driver;Odometer;Visible faults;Reported to;Disposition"
+  ],
+  [
+    "Transport",
+    "Equipment pre-start notes",
+    "21",
+    "Plant ID;Operator;Visible condition;Defects;Escalation"
+  ],
+  [
+    "Beauty",
+    "Hygiene log",
+    "20",
+    "Workstation;Reusable tools;Cleaning cycle;Single use disposal;Operator"
+  ],
+  [
+    "Administration",
+    "Shift record",
+    "30",
+    "Employee;Start and finish;Breaks;Total hours;Supervisor"
+  ],
+  [
+    "Administration",
+    "Roster plan",
+    "5",
+    "Team member;Role;Shift;Break;Cover"
+  ],
+  [
+    "Administration",
+    "Incident notes",
+    "17",
+    "Event time;Location;What happened;Immediate response;Follow-up owner"
+  ],
+  [
+    "Custom",
+    "Site report",
+    "0",
+    "Scope;Observations;Work completed;Next steps"
+  ]
+]
