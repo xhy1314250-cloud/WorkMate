@@ -1,0 +1,5 @@
+ce902b812796d78cb83a50eccd3041b1dcab3c689a8dcdb0a64a725d11032b8a  WorkMate-0.5.0-rc.zip
+61865b83a3f9dfd84d5743ec2e1bf923e63d1e3b6bf7df426a0bcdc3bf67fec0  WorkMate-Demo-ZH.webm
+c4f43d7f2d73f147eff5387b714356738e06b11a458999c04d323dc3e40935e2  WorkMate-Guide-EN.pdf
+6934f4ffe0959437622b05cbe8bdcdbc2dbf9c867b01c360893fdef03a200d7b  WorkMate-Lite-0.5.0-rc.html
+0e117be44f0ae9e7dcedaff785bfdd243e6613dfa87fbc333d877101daf8b477  WorkMate-Setup-0.5.0-rc.exe
