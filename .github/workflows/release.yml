@@ -1,0 +1,35 @@
+name: Publish WorkMate 0.5.0 RC
+on:
+  push:
+    branches: [distribution/v0.5.0-rc]
+    paths: ['assets/SHA256SUMS.txt']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify release files and publish the tested source revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          gh api "repos/$GH_REPO/tarball/$GITHUB_SHA" | tar -xz --strip-components=1
+          cd assets
+          sha256sum -c SHA256SUMS.txt
+          cat > ../notes.md <<'NOTES'
+          ## WorkMate for Windows & Lite
+          Choose an industry to filter job templates. Quotes and invoices are available across industries. Link site photos to a client and address in the calendar, record payments and print reports in English or Simplified Chinese.
+          
+          - **Lite** — Download the HTML file and open it in Edge or Chrome. Export your data before moving or upgrading.
+          - **Windows** — Choose the unsigned installer or the portable ZIP. Both require Python 3.11+ and the packages in requirements.txt. [Installation guide](https://github.com/xhy1314250-cloud/WorkMate/tree/v0.5.0-rc#choose-an-edition)
+          - **Evaluation** — Use sample data and keep a separate backup. No cloud sync. See SHA256SUMS.txt for checksums.
+          
+          ## 中文说明
+          按行业筛选模板，每个行业均可报价、开票。照片可关联客户和地址，在日历中查看。支持中英文界面和报告。
+          Lite 版下载 HTML 即可使用。Windows 安装包未签名，安装版和便携版均需另装 Python 和依赖。两版数据独立，请在升级前备份。[中文指南](https://github.com/xhy1314250-cloud/WorkMate/blob/v0.5.0-rc/README.zh-CN.md)
+          
+          [Licence / 许可](https://github.com/xhy1314250-cloud/WorkMate/blob/v0.5.0-rc/LICENSE) — Free for personal non-commercial use. Business and freelance use require a paid licence. 个人非商业用途免费，企业内部使用和自由职业接单均需付费授权。
+          NOTES
+          gh release create v0.5.0-rc --target 7385237b9d510503171a1545b387a9b4b66028f2 --prerelease --title 'WorkMate 0.5.0 RC for Windows and Lite' --notes-file ../notes.md SHA256SUMS.txt WorkMate-*
